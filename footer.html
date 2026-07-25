@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="recipeApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Recipe Book</title>
+   
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+    
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        button[type="submit"] {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #fa5252;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body ng-controller="RecipeController">
+
+        <div class="view-section" ng-class="{active: currentView === 'add'}">
+            <div class="form-container">
+                <h2 style="margin-bottom: 1.5rem; color: #ff6b6b;">Add a New Recipe</h2>
+                <form ng-submit="addRecipe()">
+                    <div class="form-group">
+                        <label>Recipe Title</label>
+                        <input type="text" ng-model="newRecipe.title" placeholder="e.g., Pancakes" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ingredients (comma separated)</label>
+                        <input type="text" ng-model="newRecipe.ingredients" placeholder="e.g., Flour, Milk, Eggs" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Instructions</label>
+                        <textarea ng-model="newRecipe.instructions" placeholder="Step-by-step instructions..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Prep Time (minutes)</label>
+                        <input type="number" ng-model="newRecipe.time" placeholder="e.g., 20" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL</label>
+                        <input type="url" ng-model="newRecipe.image" placeholder="https://example.com/image.jpg" required>
+                    </div>
+                    <button type="submit">Save Recipe</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Digital Recipe Book. Crafted with AngularJS, HTML & CSS.</p>
+    </footer>
+   
+</body>
+</html>
