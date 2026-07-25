@@ -1,11 +1,180 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" ng-app="recipeApp">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Digital Recipe Book</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
 </head>
-<body>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .container {
+            flex: 1;
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 0.8rem;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+        }
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .recipe-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 
+        4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .recipe-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .recipe-content {
+            padding: 1.2rem;
+        }
+
+        .recipe-content h3 {
+            color: #ff6b6b;
+            margin-bottom: 0.5rem;
+        }
+
+        .recipe-content p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.8rem;
+        }
+
+        .recipe-meta {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #444;
+        }
+
+        button[type="submit"] {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #fa5252;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+    </style>
+<body ng-controller="RecipeController">
+
+    <div class="container">
+
+        <div class="view-section" ng-class="{active: currentView === 'home'}">
+            <h2>Explore Recipes</h2>
+            <p style="margin-bottom: 1rem; color: #666;">Discover and search delicious meals created by you.</p>
+            
+            <input type="text" class="search-bar" ng-model="searchQuery" placeholder="Search recipes by name or ingredients...">
+        
+            <div class="recipe-grid">
+                <div class="recipe-card" ng-repeat="recipe in recipes | filter:searchQuery">
+                    <img ng-src="{{recipe.image}}" alt="{{recipe.title}}">
+                    <div class="recipe-content">
+                        <h3>{{recipe.title}}</h3>
+                        <p><strong>Ingredients:</strong> {{recipe.ingredients}}</p>
+                        <p>{{recipe.instructions | limitTo: 80}}...</p>
+                        <div class="recipe-meta">⏱ Prep Time: {{recipe.time}} mins</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+ <script>
+        var app = angular.module('recipeApp', []);
+
+        app.controller('RecipeController', function($scope) {
+            
+            $scope.currentView = 'home';
+
+            $scope.recipes = [
+                {
+                    title: 'Classic Margherita Pizza',
+                    ingredients: 'Dough, Mozzarella, Tomatoes, Basil',
+                    instructions: 'Roll out the dough, top with sliced tomatoes and fresh mozzarella, bake at 220°C for 15 minutes, and garnish with fresh basil leaves.',
+                    time: 30,
+                    image: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=600&q=80'
+                },
+                {
+                    title: 'Avocado Toast',
+                    ingredients: 'Bread, Avocado, Lemon, Chili flakes',
+                    instructions: 'Toast the bread slice until golden brown. Mash the avocado with lemon juice, salt, and pepper, spread over the toast, and sprinkle chili flakes.',
+                    time: 10,
+                    image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80'
+                }
+            ];
+
     
+            $scope.newRecipe = {};
+
+            $scope.addRecipe = function() {
+             
+                $scope.recipes.push(angular.copy($scope.newRecipe));
+          
+                $scope.newRecipe = {};
+                
+               
+                $scope.currentView = 'home';
+            };
+        });
+    </script>
+</body>
 </body>
 </html>
