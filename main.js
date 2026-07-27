@@ -35,6 +35,13 @@ app.factory('RecipeService', function() {
             instructions: 'Toast the bread slice until golden brown. Mash the avocado with lemon juice, salt, and pepper, spread over the toast, and sprinkle chili flakes.',
             time: 10,
             image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80'
+        },
+        {
+          title: 'White sause pasta',
+            ingredients: 'Pasta, Milk, flour, Chili flakes, Origano',
+            instructions: 'Boil 1 cup of pasta in salted water until soft, then drain and set aside. In a pan, sauté your favorite vegetables in 1 teaspoon of butter for 2 minutes and remove them. Next, melt 2 tablespoons of butter on low heat, stir in 2 tablespoons of flour for 1 minute, and slowly whisk in 1.5 cups of cold milk to create a smooth, thick sauce. Turn off the heat to stir in salt, pepper, herbs, and cheese, then toss the pasta and veggies into the warm sauce and serve immediately.',
+            time: 30,
+            image: 'https://www.indianhealthyrecipes.com/wp-content/uploads/2024/04/white-sauce-pasta-500x500.jpg'
         }
     ];
 
