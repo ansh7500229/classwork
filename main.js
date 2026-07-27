@@ -2,14 +2,13 @@
 
         app.config(function($routeProvider) {
             $routeProvider.when("/", {
-                templateUrl: "home.html",
-                controller: "RecipeController"
+                templateUrl: "home.html"
             }).when("/home", {
                 templateUrl: "home.html",
                 controller: "RecipeController"
-            }).when("/contact", {
+            })
+            .when("/contact", {
                 templateUrl: "contact.html",
-                controller: "RecipeController"
             }).otherwise({
                  redirectTo: "/"
             });
