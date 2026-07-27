@@ -7,7 +7,8 @@ app.config(function($routeProvider) {
             controller: "RecipeController"
         })
         .when("/home", {
-            templateUrl: "home.html"
+            templateUrl: "home.html",
+            controller: "RecipeController"
         })
         .when("/contact", {
             templateUrl: "contact.html" // Handles your static text page
