@@ -108,6 +108,8 @@
         }
     </style>
 
+     <div  class="container">
+
             <div class="view-section">
                 <h2>Explore Recipes</h2>
                 <p style="margin-bottom: 1rem; color: #666;">Discover and search delicious meals created by you.</p>
@@ -115,7 +117,7 @@
                 <input type="text" class="search-bar" ng-model="searchQuery" placeholder="Search recipes by name or ingredients...">
             
                 <div class="recipe-grid">
-                    <div class="recipe-card" ng-repeat="recipe in recipes | filter:searchQuery">
+                    <div class="recipe-card" ng-repeat="recipe in recipes">
                         <img ng-src="{{recipe.image}}" alt="{{recipe.title}}">
                         <div class="recipe-content">
                             <h3>{{recipe.title}}</h3>
@@ -126,3 +128,4 @@
                     </div>
                 </div>
             </div>
+        </div>
