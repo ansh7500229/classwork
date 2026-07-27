@@ -59,30 +59,28 @@
         font-size: 0.9rem;
     }
 </style>
-
-<div class="form-container">
-    <h2 style="margin-bottom: 1.5rem; color: #ff6b6b;">Add a New Recipe</h2>
-    <form ng-submit="addRecipe()">
-        <div class="form-group">
-            <label>Recipe Title</label>
-            <input type="text" ng-model="newRecipe.title" placeholder="e.g., Pancakes" required>
-        </div>
-        <div class="form-group">
-            <label>Ingredients (comma separated)</label>
-            <input type="text" ng-model="newRecipe.ingredients" placeholder="e.g., Flour, Milk, Eggs" required>
-        </div>
-        <div class="form-group">
-            <label>Instructions</label>
-            <textarea ng-model="newRecipe.instructions" placeholder="Step-by-step instructions..." required></textarea>
-        </div>
-        <div class="form-group">
-            <label>Prep Time (minutes)</label>
-            <input type="number" ng-model="newRecipe.time" placeholder="e.g., 20" required>
-        </div>
-        <div class="form-group">
-            <label>Image URL</label>
-            <input type="url" ng-model="newRecipe.image" placeholder="https://example.com/image.jpg" required>
-        </div>
-        <button type="submit">Save Recipe</button>
-    </form>
+<div class="view-section active">
+    <div class="form-container">
+        <h2 style="margin-bottom: 1.5rem; color: #ff6b6b;">Contact Us</h2>
+        <p style="margin-bottom: 1.5rem; color: #666; font-size: 0.95rem;">Have questions, feedback, or want to reach out? Drop us a message below!</p>
+        
+        <form ng-submit="submitContactForm()">
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" ng-model="contact.name" placeholder="e.g., John Doe" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" ng-model="contact.email" placeholder="e.g., john@example.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Message</label>
+                <textarea ng-model="contact.message" placeholder="Type your message here..." required></textarea>
+            </div>
+            
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
 </div>
