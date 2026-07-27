@@ -3,7 +3,7 @@ var app = angular.module('recipeApp', ["ngRoute"]);
 app.config(function($routeProvider) {
     $routeProvider
         .when("/", {
-            templateUrl: "home.html",
+            templateUrl: "index.html",
             controller: "RecipeController"
         })
         .when("/contact", {
