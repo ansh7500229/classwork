@@ -2,7 +2,7 @@ var app = angular.module('recipeApp', ["ngRoute"]);
 
 app.config(function($routeProvider) {
     $routeProvider
-        .when("/home", {
+        .when("/", {
             templateUrl: "home.html",
             controller: "RecipeController"
         })
@@ -14,7 +14,7 @@ app.config(function($routeProvider) {
             controller: "RecipeController"  // Shared to access $scope.addRecipe()
         })
         .otherwise({
-             redirectTo: "/home"
+             redirectTo: "/"
         });
 });
 
