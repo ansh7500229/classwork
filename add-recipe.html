@@ -1,0 +1,28 @@
+<div class="view-section active">
+    <h2>Add a New Recipe</h2>
+    <p style="margin-bottom: 1.5rem; color: #666;">Share your favorite cooking creation with the community.</p>
+
+    <form ng-submit="addRecipe()">
+        <div class="form-group">
+            <label>Recipe Title</label>
+            <input type="text" ng-model="newRecipe.title" placeholder="e.g., Creamy Pasta" required>
+        </div>
+        <div class="form-group">
+            <label>Ingredients (comma separated)</label>
+            <input type="text" ng-model="newRecipe.ingredients" placeholder="e.g., Pasta, Cream, Garlic, Parmesan" required>
+        </div>
+        <div class="form-group">
+            <label>Instructions</label>
+            <textarea ng-model="newRecipe.instructions" rows="4" placeholder="Step-by-step cooking instructions..." required></textarea>
+        </div>
+        <div class="form-group">
+            <label>Prep Time (in minutes)</label>
+            <input type="number" ng-model="newRecipe.time" placeholder="20" required>
+        </div>
+        <div class="form-group">
+            <label>Image URL</label>
+            <input type="url" ng-model="newRecipe.image" placeholder="https://example.com/image.jpg" required>
+        </div>
+        <button type="submit">Save Recipe</button>
+    </form>
+</div>

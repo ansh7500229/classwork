@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Recipe Book</title>
+    <!-- AngularJS and Angular Route CDN -->
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
-  <style>
-     
-      /* Navbar */
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.js"></script>
+    <style>
+        /* Navbar Styles */
         nav {
             background-color: #ff6b6b;
             color: white;
@@ -18,18 +18,15 @@
             align-items: center;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
-
         nav .logo {
             font-size: 1.5rem;
             font-weight: bold;
         }
-
         nav ul {
             list-style: none;
             display: flex;
             gap: 20px;
         }
-
         nav ul li a {
             color: white;
             text-decoration: none;
@@ -37,20 +34,15 @@
             cursor: pointer;
             transition: opacity 0.2s;
         }
-
         nav ul li a:hover {
             opacity: 0.8;
         }
-
-    </style>
-<style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-
         body {
             background-color: #f4f7f6;
             color: #333;
@@ -65,14 +57,6 @@
             padding: 0 1rem;
             width: 100%;
         }
-        .view-section {
-            display: none;
-        }
-
-        .view-section.active {
-            display: block;
-        }
-
         .search-bar {
             width: 100%;
             padding: 0.8rem;
@@ -86,48 +70,39 @@
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
         }
-
         .recipe-card {
             background: white;
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 
-        4px 6px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
             transition: transform 0.2s;
         }
-
         .recipe-card:hover {
             transform: translateY(-5px);
         }
-
         .recipe-card img {
             width: 100%;
             height: 180px;
             object-fit: cover;
         }
-
         .recipe-content {
             padding: 1.2rem;
         }
-
         .recipe-content h3 {
             color: #ff6b6b;
             margin-bottom: 0.5rem;
         }
-
         .recipe-content p {
             font-size: 0.9rem;
             color: #666;
             margin-bottom: 0.8rem;
         }
-
         .recipe-meta {
             font-size: 0.85rem;
             font-weight: bold;
             color: #444;
         }
-
-        button[type="submit"] {
+        button[type="submit"], .btn {
             background-color: #ff6b6b;
             color: white;
             border: none;
@@ -139,9 +114,22 @@
             font-weight: bold;
             transition: background 0.2s;
         }
-
-        button[type="submit"]:hover {
+        button[type="submit"]:hover, .btn:hover {
             background-color: #fa5252;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
         }
         footer {
             background-color: #333;
@@ -151,28 +139,27 @@
             margin-top: auto;
             font-size: 0.9rem;
         }
-</style>
-
+    </style>
 </head>
-<body ng-controller="RecipeController">
+<body>
 
     <!-- Navbar -->
     <nav>
         <div class="logo">🍳 RecipeBook</div>
         <ul>
-            <li><a ng-href="#!/home">Home</a></li>
-            <li><a ng-href="#!/contact">Contact</a></li>
-            <li><a ng-href="#!/recipe">Add Recipe</a></li>
+            <li><a href="#!/">Home</a></li>
+            <li><a href="#!/recipe">Add Recipe</a></li>
+            <li><a href="#!/contact">Contact</a></li>
         </ul>
     </nav>
 
-    <main ng-view>
-       
+    <!-- Dynamic View Container -->
+    <main class="container" ng-view></main>
 
-       
-    </main>
-    
- <script src="main.js"></script>
-</body>
+    <footer>
+        <p>&copy; 2026 Digital Recipe Book. Built with AngularJS.</p>
+    </footer>
+
+    <script src="main.js"></script>
 </body>
 </html>

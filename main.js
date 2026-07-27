@@ -1,22 +1,27 @@
-var app = angular.module('recipeApp', ["ngRoute"]);
+var app = angular.module('recipeApp', ['ngRoute']);
 
-app.config(function($routeProvider) {
+// Configure App Routes
+app.config(['$routeProvider', function($routeProvider) {
     $routeProvider
-        .when("/", {
-            templateUrl: "home.html",
-            controller: "RecipeController"
+        .when('/', {
+            templateUrl: 'home.html',
+            controller: 'RecipeController'
         })
-        .when("/contact", {
-            templateUrl: "contact.html" // Handles your static text page
+        .when('/recipe', {
+            templateUrl: 'add-recipe.html',
+            controller: 'RecipeController'
+        })
+        .when('/contact', {
+            templateUrl: 'contact.html'
         })
         .otherwise({
-             redirectTo: "/"
+            redirectTo: '/'
         });
-});
+}]);
 
-app.controller('RecipeController', function($scope, $location) {
-    // Array stores recipe items locally in application memory state
-    $scope.recipes = [
+// Shared service to keep recipes persistent when switching views
+app.factory('RecipeService', function() {
+    var recipes = [
         {
             title: 'Classic Margherita Pizza',
             ingredients: 'Dough, Mozzarella, Tomatoes, Basil',
@@ -33,11 +38,26 @@ app.controller('RecipeController', function($scope, $location) {
         }
     ];
 
+    return {
+        getRecipes: function() {
+            return recipes;
+        },
+        addRecipe: function(recipe) {
+            recipes.unshift(recipe);
+        }
+    };
+});
+
+// Application Controller
+app.controller('RecipeController', ['$scope', '$location', 'RecipeService', function($scope, $location, RecipeService) {
+    $scope.recipes = RecipeService.getRecipes();
     $scope.newRecipe = {};
 
-    // $scope.addRecipe = function() {
-    //     $scope.recipes.push(angular.copy($scope.newRecipe));
-    //     $scope.newRecipe = {}; // Flush old input values out of the form variables
-    //     $location.path("/home"); // Automatically redirect the user back to view the grid
-    // };
-});
+    $scope.addRecipe = function() {
+        if ($scope.newRecipe.title) {
+            RecipeService.addRecipe(angular.copy($scope.newRecipe));
+            $scope.newRecipe = {}; 
+            $location.path('/'); // Redirect back to home grid view
+        }
+    };
+}]);
