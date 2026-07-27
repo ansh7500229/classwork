@@ -1,17 +1,18 @@
    var app = angular.module('recipeApp', ["ngRoute"]);
 
         app.config(function($routeProvider) {
-            $routeProvider.when("/", {
-                templateUrl: "home.html"
-            }).when("/home", {
-                templateUrl: "home.html",
-                controller: "RecipeController"
-            })
-            .when("/contact", {
-                templateUrl: "contact.html",
-            }).otherwise({
-                 redirectTo: "/"
-            });
+            $routeProvider
+                // Route everything to a single home path to avoid duplicate views
+                .when("/", {
+                    templateUrl: "home.html",
+                    controller: "RecipeController"
+                })
+                .when("/contact", {
+                    templateUrl: "contact.html" // No controller needed if it's static HTML
+                })
+                .otherwise({
+                    redirectTo: "/"
+                });
         });
 
         app.controller('RecipeController', function($scope) {
