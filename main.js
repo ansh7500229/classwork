@@ -3,15 +3,11 @@ var app = angular.module('recipeApp', ["ngRoute"]);
 app.config(function($routeProvider) {
     $routeProvider
         .when("/", {
-            templateUrl: "index.html",
+            templateUrl: "home.html",
             controller: "RecipeController"
         })
         .when("/contact", {
             templateUrl: "contact.html" // Handles your static text page
-        })
-        .when("/recipe", {
-            templateUrl: "add-recipe.html", // Dedicated form route file
-            controller: "RecipeController"  // Shared to access $scope.addRecipe()
         })
         .otherwise({
              redirectTo: "/"
@@ -32,9 +28,9 @@ app.controller('RecipeController', function($scope, $location) {
 
     $scope.newRecipe = {};
 
-    $scope.addRecipe = function() {
-        $scope.recipes.push(angular.copy($scope.newRecipe));
-        $scope.newRecipe = {}; // Flush old input values out of the form variables
-        $location.path("/home"); // Automatically redirect the user back to view the grid
-    };
+    // $scope.addRecipe = function() {
+    //     $scope.recipes.push(angular.copy($scope.newRecipe));
+    //     $scope.newRecipe = {}; // Flush old input values out of the form variables
+    //     $location.path("/home"); // Automatically redirect the user back to view the grid
+    // };
 });
