@@ -108,24 +108,21 @@
         }
     </style>
 
-     <div  class="container">
+ <h2>Explore Recipes</h2>
+<p style="margin-bottom: 1rem; color: #666;">Discover and search delicious meals created by you.</p>
 
-            <div class="view-section" ng-class="{active: currentView === 'home'}">
-                <h2>Explore Recipes</h2>
-                <p style="margin-bottom: 1rem; color: #666;">Discover and search delicious meals created by you.</p>
-                
-                <input type="text" class="search-bar" ng-model="searchQuery" placeholder="Search recipes by name or ingredients...">
-            
-                <div class="recipe-grid">
-                    <div class="recipe-card" ng-repeat="recipe in recipes | filter:searchQuery">
-                        <img ng-src="{{recipe.image}}" alt="{{recipe.title}}">
-                        <div class="recipe-content">
-                            <h3>{{recipe.title}}</h3>
-                            <p><strong>Ingredients:</strong> {{recipe.ingredients}}</p>
-                            <p>{{recipe.instructions | limitTo: 80}}...</p>
-                            <div class="recipe-meta">⏱ Prep Time: {{recipe.time}} mins</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<!-- Live-updating text search model -->
+<input type="text" class="search-bar" ng-model="searchQuery" placeholder="Search recipes by name or ingredients...">
+
+<div class="recipe-grid">
+    <!-- Grid repeats over array data tracking input criteria values dynamically -->
+    <div class="recipe-card" ng-repeat="recipe in recipes | filter:searchQuery">
+        <img ng-src="{{recipe.image}}" alt="{{recipe.title}}">
+        <div class="recipe-content">
+            <h3>{{recipe.title}}</h3>
+            <p><strong>Ingredients:</strong> {{recipe.ingredients}}</p>
+            <p>{{recipe.instructions | limitTo: 80}}...</p>
+            <div class="recipe-meta">⏱ Prep Time: {{recipe.time}} mins</div>
         </div>
+    </div>
+</div>

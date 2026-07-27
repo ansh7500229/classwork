@@ -3,7 +3,8 @@ var app = angular.module('recipeApp', ["ngRoute"]);
 app.config(function($routeProvider) {
     $routeProvider
         .when("/", {
-            templateUrl: "home.html"
+            templateUrl: "home.html",
+            controller: "RecipeController"
         })
         .when("/contact", {
             templateUrl: "contact.html" // Handles your static text page
