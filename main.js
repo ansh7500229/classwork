@@ -1,0 +1,48 @@
+   var app = angular.module('recipeApp', ["ngRoute"]);
+
+        app.config(function($routeProvider) {
+            $routeProvider.when("/", {
+                templateUrl: "home.html",
+                controller: "RecipeController"
+            }).when("/home", {
+                templateUrl: "home.html",
+                controller: "RecipeController"
+            }).otherwise({
+                 redirectTo: "/"
+            });
+        });
+
+        app.controller('RecipeController', function($scope) {
+            
+            $scope.currentView = 'home';
+
+            $scope.recipes = [
+                {
+                    title: 'Classic Margherita Pizza',
+                    ingredients: 'Dough, Mozzarella, Tomatoes, Basil',
+                    instructions: 'Roll out the dough, top with sliced tomatoes and fresh mozzarella, bake at 220°C for 15 minutes, and garnish with fresh basil leaves.',
+                    time: 30,
+                    image: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=600&q=80'
+                },
+                {
+                    title: 'Avocado Toast',
+                    ingredients: 'Bread, Avocado, Lemon, Chili flakes',
+                    instructions: 'Toast the bread slice until golden brown. Mash the avocado with lemon juice, salt, and pepper, spread over the toast, and sprinkle chili flakes.',
+                    time: 10,
+                    image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80'
+                }
+            ];
+
+    
+            $scope.newRecipe = {};
+
+            $scope.addRecipe = function() {
+             
+                $scope.recipes.push(angular.copy($scope.newRecipe));
+          
+                $scope.newRecipe = {};
+                
+               
+                $scope.currentView = 'home';
+            };
+        });

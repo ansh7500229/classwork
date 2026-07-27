@@ -5,7 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Recipe Book</title>
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
-</head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+  <style>
+     
+      /* Navbar */
+        nav {
+            background-color: #ff6b6b;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+
+    </style>
 <style>
         * {
             margin: 0;
@@ -114,67 +151,27 @@
             margin-top: auto;
             font-size: 0.9rem;
         }
-    </style>
+</style>
+
+</head>
 <body ng-controller="RecipeController">
 
-    <div class="container">
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">🍳 RecipeBook</div>
+        <ul>
+            <li><a ng-click="#!/home">Home</a></li>
+            <li><a ng-click="#!/recipe">Add Recipe</a></li>
+        </ul>
+    </nav>
 
-        <div class="view-section" ng-class="{active: currentView === 'home'}">
-            <h2>Explore Recipes</h2>
-            <p style="margin-bottom: 1rem; color: #666;">Discover and search delicious meals created by you.</p>
-            
-            <input type="text" class="search-bar" ng-model="searchQuery" placeholder="Search recipes by name or ingredients...">
-        
-            <div class="recipe-grid">
-                <div class="recipe-card" ng-repeat="recipe in recipes | filter:searchQuery">
-                    <img ng-src="{{recipe.image}}" alt="{{recipe.title}}">
-                    <div class="recipe-content">
-                        <h3>{{recipe.title}}</h3>
-                        <p><strong>Ingredients:</strong> {{recipe.ingredients}}</p>
-                        <p>{{recipe.instructions | limitTo: 80}}...</p>
-                        <div class="recipe-meta">⏱ Prep Time: {{recipe.time}} mins</div>
-                    </div>
-                </div>
-            </div>
-        </div>
- <script>
-        var app = angular.module('recipeApp', []);
+    <main ng-view>
+       
 
-        app.controller('RecipeController', function($scope) {
-            
-            $scope.currentView = 'home';
-
-            $scope.recipes = [
-                {
-                    title: 'Classic Margherita Pizza',
-                    ingredients: 'Dough, Mozzarella, Tomatoes, Basil',
-                    instructions: 'Roll out the dough, top with sliced tomatoes and fresh mozzarella, bake at 220°C for 15 minutes, and garnish with fresh basil leaves.',
-                    time: 30,
-                    image: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=600&q=80'
-                },
-                {
-                    title: 'Avocado Toast',
-                    ingredients: 'Bread, Avocado, Lemon, Chili flakes',
-                    instructions: 'Toast the bread slice until golden brown. Mash the avocado with lemon juice, salt, and pepper, spread over the toast, and sprinkle chili flakes.',
-                    time: 10,
-                    image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80'
-                }
-            ];
-
+       
+    </main>
     
-            $scope.newRecipe = {};
-
-            $scope.addRecipe = function() {
-             
-                $scope.recipes.push(angular.copy($scope.newRecipe));
-          
-                $scope.newRecipe = {};
-                
-               
-                $scope.currentView = 'home';
-            };
-        });
-    </script>
+ <script src="main.js"></script>
 </body>
 </body>
 </html>
