@@ -7,6 +7,8 @@
             }).when("/home", {
                 templateUrl: "home.html",
                 controller: "RecipeController"
+            }).when("/contact", {
+                templateUrl: "contact.html"
             }).otherwise({
                  redirectTo: "/"
             });
