@@ -60,31 +60,29 @@
     }
 </style>
 
-<div class="view-section" ng-class="{active: currentView === 'add'}">
-    <div class="form-container">
-        <h2 style="margin-bottom: 1.5rem; color: #ff6b6b;">Add a New Recipe</h2>
-        <form ng-submit="addRecipe()">
-            <div class="form-group">
-                <label>Recipe Title</label>
-                <input type="text" ng-model="newRecipe.title" placeholder="e.g., Pancakes" required>
-            </div>
-            <div class="form-group">
-                <label>Ingredients (comma separated)</label>
-                <input type="text" ng-model="newRecipe.ingredients" placeholder="e.g., Flour, Milk, Eggs" required>
-            </div>
-            <div class="form-group">
-                <label>Instructions</label>
-                <textarea ng-model="newRecipe.instructions" placeholder="Step-by-step instructions..." required></textarea>
-            </div>
-            <div class="form-group">
-                <label>Prep Time (minutes)</label>
-                <input type="number" ng-model="newRecipe.time" placeholder="e.g., 20" required>
-            </div>
-            <div class="form-group">
-                <label>Image URL</label>
-                <input type="url" ng-model="newRecipe.image" placeholder="https://example.com/image.jpg" required>
-            </div>
-            <button type="submit">Save Recipe</button>
-        </form>
-    </div>
+<div class="form-container">
+    <h2 style="margin-bottom: 1.5rem; color: #ff6b6b;">Add a New Recipe</h2>
+    <form ng-submit="addRecipe()">
+        <div class="form-group">
+            <label>Recipe Title</label>
+            <input type="text" ng-model="newRecipe.title" placeholder="e.g., Pancakes" required>
+        </div>
+        <div class="form-group">
+            <label>Ingredients (comma separated)</label>
+            <input type="text" ng-model="newRecipe.ingredients" placeholder="e.g., Flour, Milk, Eggs" required>
+        </div>
+        <div class="form-group">
+            <label>Instructions</label>
+            <textarea ng-model="newRecipe.instructions" placeholder="Step-by-step instructions..." required></textarea>
+        </div>
+        <div class="form-group">
+            <label>Prep Time (minutes)</label>
+            <input type="number" ng-model="newRecipe.time" placeholder="e.g., 20" required>
+        </div>
+        <div class="form-group">
+            <label>Image URL</label>
+            <input type="url" ng-model="newRecipe.image" placeholder="https://example.com/image.jpg" required>
+        </div>
+        <button type="submit">Save Recipe</button>
+    </form>
 </div>

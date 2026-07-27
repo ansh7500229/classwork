@@ -1,51 +1,40 @@
-   var app = angular.module('recipeApp', ["ngRoute"]);
+var app = angular.module('recipeApp', ["ngRoute"]);
 
-        app.config(function($routeProvider) {
-            $routeProvider
-                // Route everything to a single home path to avoid duplicate views
-                .when("/", {
-                    templateUrl: "home.html",
-                    controller: "RecipeController"
-                })
-                .when("/contact", {
-                    templateUrl: "contact.html" // No controller needed if it's static HTML
-                })
-                .otherwise({
-                    redirectTo: "/"
-                });
+app.config(function($routeProvider) {
+    $routeProvider
+        .when("/home", {
+            templateUrl: "home.html",
+            controller: "RecipeController"
+        })
+        .when("/contact", {
+            templateUrl: "contact.html" // Handles your static text page
+        })
+        .when("/recipe", {
+            templateUrl: "add-recipe.html", // Dedicated form route file
+            controller: "RecipeController"  // Shared to access $scope.addRecipe()
+        })
+        .otherwise({
+             redirectTo: "/home"
         });
+});
 
-        app.controller('RecipeController', function($scope) {
-            
-            $scope.currentView = 'home';
+app.controller('RecipeController', function($scope, $location) {
+    // Array stores recipe items locally in application memory state
+    $scope.recipes = [
+        {
+            title: 'Classic Margherita Pizza',
+            ingredients: 'Dough, Mozzarella, Tomatoes, Basil',
+            instructions: 'Roll out the dough, top with ingredients, bake at 220°C for 15 mins.',
+            time: 30,
+            image: 'https://unsplash.com'
+        }
+    ];
 
-            $scope.recipes = [
-                {
-                    title: 'Classic Margherita Pizza',
-                    ingredients: 'Dough, Mozzarella, Tomatoes, Basil',
-                    instructions: 'Roll out the dough, top with sliced tomatoes and fresh mozzarella, bake at 220°C for 15 minutes, and garnish with fresh basil leaves.',
-                    time: 30,
-                    image: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=600&q=80'
-                },
-                {
-                    title: 'Avocado Toast',
-                    ingredients: 'Bread, Avocado, Lemon, Chili flakes',
-                    instructions: 'Toast the bread slice until golden brown. Mash the avocado with lemon juice, salt, and pepper, spread over the toast, and sprinkle chili flakes.',
-                    time: 10,
-                    image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80'
-                }
-            ];
+    $scope.newRecipe = {};
 
-    
-            $scope.newRecipe = {};
-
-            $scope.addRecipe = function() {
-             
-                $scope.recipes.push(angular.copy($scope.newRecipe));
-          
-                $scope.newRecipe = {};
-                
-               
-                $scope.currentView = 'home';
-            };
-        });
+    $scope.addRecipe = function() {
+        $scope.recipes.push(angular.copy($scope.newRecipe));
+        $scope.newRecipe = {}; // Flush old input values out of the form variables
+        $location.path("/home"); // Automatically redirect the user back to view the grid
+    };
+});
